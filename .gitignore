@@ -1,0 +1,13 @@
+# Local env
+.env
+
+*.iso
+
+# Outputs
+iso-output/
+
+# Keys
+keys/
+
+# Editor
+.vscode/

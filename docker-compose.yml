@@ -1,0 +1,34 @@
+services:
+  devcontainer:
+    build:
+      context: .
+      dockerfile: .devcontainer/Dockerfile
+    volumes:
+      - ./:/workspaces/proxmox-cluster-auto-deploy:cached
+      - answers-data:/app/answers
+    env_file:
+      - .env
+    environment:
+      - ANSWERS_DIR=/app/answers
+    command: sleep infinity
+
+  # Answer Server (Logic)
+  pve-answers:
+    image: ghcr.io/slothcroissant/proxmox-auto-installer-server:latest
+    ports:
+      - "0.0.0.0:8000:8000"
+    volumes:
+      - answers-data:/app/answers
+    restart: always
+
+  # Script Server (File Storage)
+  pve-scripts:
+    image: nginx:alpine
+    ports:
+      - "0.0.0.0:8080:80"
+    volumes:
+      - ./scripts:/usr/share/nginx/html
+    restart: always
+
+volumes:
+  answers-data:

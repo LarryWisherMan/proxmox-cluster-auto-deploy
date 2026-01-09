@@ -1,0 +1,17 @@
+[global]
+fqdn = "pve03.home.lab"
+root-password = "ChangeMe123!"
+timezone = "America/Los_Angeles"
+keyboard = "en-us"
+
+[network]
+source = "from-dhcp"
+
+[disk-setup]
+filesystem = "ext4"
+disk-list = ["sda"]
+
+[first-boot]
+source = "from-url"
+url = "http://192.168.68.74:8080/bootstrapcluster.sh"
+ordering = "fully-up"

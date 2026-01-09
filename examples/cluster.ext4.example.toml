@@ -1,0 +1,33 @@
+[cluster]
+name = "proxmox-cluster"
+leader_fqdn = "pve01.home.lab"
+root_password = "ChangeMe123!"
+timezone = "America/Los_Angeles"
+keyboard = "en-us"
+first_boot_url = "http://{HOST_IP}:8080/bootstrap-cluster.sh"
+
+[network]
+source = "from-dhcp"
+
+[disk_defaults]
+filesystem = "ext4"
+disk_list = ["sda"]
+
+[answers]
+filename_mode = "dashed"
+emit_rules = true
+
+[[nodes]]
+name = "pve01"
+fqdn = "pve01.home.lab"
+mac = "aa:bb:cc:dd:ee:01"
+
+[[nodes]]
+name = "pve02"
+fqdn = "pve02.home.lab"
+mac = "aa:bb:cc:dd:ee:02"
+
+[[nodes]]
+name = "pve03"
+fqdn = "pve03.home.lab"
+mac = "aa:bb:cc:dd:ee:03"

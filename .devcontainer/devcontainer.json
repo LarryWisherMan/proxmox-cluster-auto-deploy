@@ -1,0 +1,23 @@
+{
+  "name": "proxmox-cluster-auto-deploy",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "devcontainer",
+  "workspaceFolder": "/workspaces/proxmox-cluster-auto-deploy",
+  "runServices": [
+    "pve-answers",
+    "pve-scripts"
+  ],
+  "shutdownAction": "stopCompose",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "tamasfe.even-better-toml",
+        "ms-azuretools.vscode-docker",
+        "ms-vscode.makefile-tools"
+      ]
+    }
+  },
+  "containerEnv": {
+    "ANSWERS_DIR": "/app/answers"
+  }
+}

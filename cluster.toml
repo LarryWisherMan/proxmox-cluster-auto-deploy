@@ -1,0 +1,43 @@
+[cluster]
+name = "proxmox-cluster"
+leader_fqdn = "pve01.home.lab"
+leader_hostname = "pve01"
+root_password = "ChangeMe123!"
+timezone = "America/Los_Angeles"
+country = "us"
+keyboard = "en-us"
+mailto = "mail@no.invalid"
+root_ssh_keys = [
+  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILNzJ0tHPHbBb8jdXt9/OkMFto5W3nzOO2sj1r1XlAy1 proxmox-root",
+]
+cluster_private_key_path = "keys/root_id_ed25519"
+first_boot_url = "http://{HOST_IP}:8080/bootstrapcluster.sh"
+
+[network]
+source = "from-dhcp"
+gateway = "192.168.68.1"
+dns = "192.168.68.1"
+
+[disk_defaults]
+filesystem = "ext4"
+disk_list = ["sda"]
+
+[answers]
+filename_mode = "mac"
+emit_rules = false
+
+[[nodes]]
+name = "pve01"
+fqdn = "pve01.home.lab"
+mac = "aa:bb:cc:dd:ee:01"
+cidr = "192.168.68.50/22"
+
+[[nodes]]
+name = "pve02"
+fqdn = "pve02.home.lab"
+mac = "aa:bb:cc:dd:ee:02"
+
+[[nodes]]
+name = "pve03"
+fqdn = "pve03.home.lab"
+mac = "aa:bb:cc:dd:ee:03"
